@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JU ENTERPRISE - Connect With Us</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f8fb;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      background-color: #003366;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .top-bar img {
+      max-height: 60px;
+    }
+
+    /* Poster - Full viewport height */
+    .poster {
+      width: 100%;
+      height: 100vh;
+      object-fit: contain;
+      display: block;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    .poster:hover {
+      transform: scale(1.02);
+    }
+
+    /* Contact Section */
+    .contact {
+      text-align: center;
+      padding: 20px;
+    }
+    .contact h1 {
+      color: #003366;
+      margin-bottom: 20px;
+    }
+    .btn {
+      display: block;
+      width: 80%;
+      margin: 15px auto;
+      padding: 15px;
+      background: #0078D7;
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #005a9e;
+    }
+
+    /* Lightbox / Zoom overlay */
+    .lightbox {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      cursor: zoom-out;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .lightbox.show {
+      display: flex;
+      opacity: 1;
+    }
+    .lightbox img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      transform: scale(0.7);
+      transition: transform 0.4s ease;
+      touch-action: pinch-zoom; /* mobile pinch support */
+    }
+    .lightbox.show img {
+      transform: scale(1);
+    }
+
+    /* Close button */
+    .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 30px;
+      color: white;
+      cursor: pointer;
+      z-index: 10000;
+      transition: color 0.3s;
+    }
+    .close-btn:hover {
+      color: #ff4444;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .poster {
+        height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar with Logo -->
+  <div class="top-bar">
+    <img src="JU_ENTERPRISE_LOGO.png" alt="JU ENTERPRISE Logo">
+  </div>
+
+  <!-- Full-size Poster -->
+  <img src="JU_ENTERPRISE_POSTERS.png" alt="JU ENTERPRISE Poster" class="poster" id="poster">
+
+  <!-- Lightbox Overlay -->
+  <div class="lightbox" id="lightbox">
+    <span class="close-btn" id="closeBtn">&times;</span>
+    <img src="JU_ENTERPRISE_POSTERS.png" alt="JU ENTERPRISE Poster">
+  </div>
+
+  <!-- Contact Section -->
+  <div class="contact">
+    <h1>Connect With Us</h1>
+    <a href="tel:03614069438" class="btn">📞 Call Now</a>
+    <a href="https://wa.me/913614069438" class="btn">💬 WhatsApp Us</a>
+    <a href="mailto:juenterprise.in@outlook.com" class="btn">📧 Email Us</a>
+    <a href="https://www.google.com/maps?q=Guwahati+Noonmati" class="btn">📍 Find Us</a>
+  </div>
+
+  <!-- JavaScript for Zoom Lightbox -->
+  <script>
+    const poster = document.getElementById('poster');
+    const lightbox = document.getElementById('lightbox');
+    const closeBtn = document.getElementById('closeBtn');
+
+    // Open lightbox when poster clicked
+    poster.addEventListener('click', () => {
+      lightbox.classList.add('show');
+    });
+
+    // Close lightbox when clicking close button
+    closeBtn.addEventListener('click', () => {
+      lightbox.classList.remove('show');
+    });
+
+    // Close lightbox when clicking outside the image
+    lightbox.addEventListener('click', (e) => {
+      if(e.target === lightbox) {
+        lightbox.classList.remove('show');
+      }
+    });
+  </script>
+
+</body>
+</html>
